@@ -1,0 +1,58 @@
+{
+  "siteName": "Vikas Sir Ki Class",
+  "tagline": "Class 10, 12 Arts & Commerce — Free MCQs, VVI Notes & Board Exam 2027 Preparation",
+  "siteUrl": "https://vikas-sir-website.vercel.app",
+  "appUrl": "https://YOUR-APP-LINK-HERE.run.app",
+  "appButtonText": "App खोलें (Free Class)",
+  "batchBannerText": "Daily Live Class, Quiz Toppers & ₹399 Full Batch — Vikas Sir Ki Class App",
+  "youtubeUrl": "https://www.youtube.com/@BikashBhaiyaClasses",
+  "whatsappUrl": "https://wa.me/919999999999?text=Namaste%20Vikas%20Sir%2C%20mujhe%20Board%20Exam%202027%20batch%20aur%20PDF%20ke%20baare%20mein%20jaankari%20chahiye.",
+  "examCountdownTitle": "Board Exam 2027 Mission",
+  "examTargetDate": "2027-02-01T09:00:00+05:30",
+  "examEndDateLabel": "12 April 2027",
+  "teacherName": "Vikas Sir",
+  "classes": [
+    {
+      "slug": "class-10",
+      "name": "Class 10",
+      "shortName": "Class 10",
+      "badge": "Matric 2027",
+      "description": "कक्षा 10 के सभी विषयों के महत्वपूर्ण ऑब्जेक्टिव प्रश्न (MCQs), लघु उत्तरीय प्रश्न (SAQs) और VVI मॉडल सेट।",
+      "color": "#2563eb",
+      "subjects": [
+        "Social Science",
+        "Hindi",
+        "Science",
+        "English"
+      ]
+    },
+    {
+      "slug": "class-12-arts",
+      "name": "Class 12 Arts",
+      "shortName": "12th Arts",
+      "badge": "Arts Special",
+      "description": "कक्षा 12 कला (Arts) — Political Science, History, Hindi, Geography के चैप्टर-वाइज MCQs, VVI प्रश्न-उत्तर और नोट्स।",
+      "color": "#7c3aed",
+      "subjects": [
+        "Political Science",
+        "Hindi",
+        "History",
+        "Geography",
+        "Education"
+      ]
+    },
+    {
+      "slug": "class-12-commerce",
+      "name": "Class 12 Commerce",
+      "shortName": "12th Commerce",
+      "badge": "Commerce Special",
+      "description": "कक्षा 12 वाणिज्य (Commerce) — Accountancy, Business Studies और Economics के ऑब्जेक्टिव, कॉन्सेप्ट्स और VVI प्रश्न।",
+      "color": "#059669",
+      "subjects": [
+        "Accountancy",
+        "Business Studies",
+        "Economics"
+      ]
+    }
+  ]
+}
