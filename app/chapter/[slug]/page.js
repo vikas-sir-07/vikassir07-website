@@ -8,6 +8,8 @@ import {
   getSiteConfig,
 } from '../../lib/content';
 import McqQuiz from '../../components/McqQuiz';
+import ShareButtons from '../../components/ShareButtons';
+import PdfBookCard from '../../components/PdfBookCard';
 
 export function generateStaticParams() {
   return getAllChapters().map((ch) => ({ slug: ch.slug }));
@@ -39,7 +41,6 @@ export default function ChapterPage({ params }) {
     .filter((item) => item.slug !== ch.slug)
     .slice(0, 4);
 
-  // Google Rich Snippet FAQPage JSON-LD (ranks directly in Google Search)
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -69,18 +70,46 @@ export default function ChapterPage({ params }) {
       </nav>
 
       <header className="chapter-header">
-        <div className="tag-row">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           <span className="pill">{ch.className}</span>
           <span className="pill pill-amber">{ch.subject}</span>
           {(ch.boardTags || []).map((tag) => (
             <span key={tag} className="pill pill-green">{tag}</span>
           ))}
         </div>
+
         <h1>{ch.title}</h1>
         <p style={{ color: '#475569', fontSize: '0.96rem' }}>{ch.intro}</p>
+
+        {/* EduTips-Style Verified Author & Share Bar */}
+        <div className="author-bar">
+          <div className="author-info">
+            <span className="brand-logo" style={{ width: '36px', height: '36px', fontSize: '0.85rem' }}>VS</span>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '0.9rem' }}>
+                <span>{config.teacherName}</span>
+                <span className="verified-tick" title="Verified Educator">✓</span>
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                Updated: {ch.updatedAt || '2026-12-09'} • {ch.mcqs.length} MCQs &amp; {ch.saqs.length} VVI SAQs
+              </div>
+            </div>
+          </div>
+          <ShareButtons title={ch.title} />
+        </div>
       </header>
 
-      <section style={{ marginBottom: '34px' }}>
+      {/* Quick Jump / Table of Contents */}
+      <div className="toc-bar">
+        <span style={{ fontWeight: 800, fontSize: '0.86rem', color: '#334155' }}>📌 Quick Jump:</span>
+        <div className="toc-links">
+          <a href="#mcqs" className="toc-pill">1. Interactive MCQs ({ch.mcqs.length})</a>
+          <a href="#saqs" className="toc-pill">2. VVI SAQs ({ch.saqs.length})</a>
+          {matchedPdf && <a href="#pdf-bundle" className="toc-pill">3. Download PDF</a>}
+        </div>
+      </div>
+
+      <section id="mcqs" style={{ marginBottom: '34px', scrollMarginTop: '84px' }}>
         <div className="section-header">
           <div>
             <h2 className="section-title">1. महत्वपूर्ण ऑब्जेक्टिव प्रश्न (Interactive MCQs)</h2>
@@ -90,10 +119,10 @@ export default function ChapterPage({ params }) {
         <McqQuiz mcqs={ch.mcqs} chapterTitle={ch.shortTitle} appUrl={config.appUrl} />
       </section>
 
-      <section style={{ marginBottom: '34px' }}>
+      <section id="saqs" style={{ marginBottom: '34px', scrollMarginTop: '84px' }}>
         <div className="section-header">
           <div>
-            <h2 className="section-title">2. महत्वपूर्ण लघु एवं दीर्घ उत्तरीय प्रश्न (VVI SAQs & LAQs)</h2>
+            <h2 className="section-title">2. महत्वपूर्ण लघु एवं दीर्घ उत्तरीय प्रश्न (VVI SAQs &amp; LAQs)</h2>
             <p className="section-sub">बोर्ड परीक्षा 2027 में बार-बार पूछे जाने वाले सटीक उत्तर</p>
           </div>
         </div>
@@ -112,43 +141,14 @@ export default function ChapterPage({ params }) {
       </section>
 
       {matchedPdf && (
-        <section style={{ marginBottom: '34px' }}>
-          <div
-            className="pdf-card"
-            style={{
-              background: 'linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)',
-              borderColor: '#fcd34d',
-            }}
-          >
+        <section id="pdf-bundle" style={{ marginBottom: '34px', scrollMarginTop: '84px' }}>
+          <div className="section-header">
             <div>
-              <span className="pill pill-amber" style={{ marginBottom: '8px' }}>
-                🔥 Exam 2027 Special PDF Bundle
-              </span>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '8px' }}>
-                {matchedPdf.title}
-              </h2>
-              <ul className="pdf-list">
-                {matchedPdf.highlights.map((h, i) => (
-                  <li key={i}>{h}</li>
-                ))}
-              </ul>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-              <div className="pdf-price-row">
-                <span className="pdf-price">₹{matchedPdf.price}</span>
-                <span className="pdf-mrp">₹{matchedPdf.originalPrice}</span>
-                <span style={{ fontSize: '0.82rem', color: '#475569' }}>({matchedPdf.pages})</span>
-              </div>
-              <a
-                href={matchedPdf.buyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                📥 UPI से तुरंत PDF डाउनलोड करें
-              </a>
+              <div className="section-kicker">Exam 2027 Special</div>
+              <h2 className="section-title">3. इस विषय का Complete VVI PDF डाउनलोड करें</h2>
             </div>
           </div>
+          <PdfBookCard pdf={matchedPdf} />
         </section>
       )}
 

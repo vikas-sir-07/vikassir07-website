@@ -1,21 +1,21 @@
-# Vikas Sir Ki Class — SEO Study Website & PDF Store
+# Vikas Sir Ki Class — Version 2.0 (PW + EduTips Hybrid SEO Website)
 
-Yeh poori static SEO website Next.js par bani hai — ismein **0 Firebase reads** lagte hain aur **Vercel par ₹0 monthly hosting** mein live hoti hai.
+Yeh Version 2.0 bina kisi teacher photo/poster ke aur 0 Ads ke saath **Physics Wallah + EduTips** level ke clean, fast, modern UI ke saath banayi gayi hai (0 Firebase Reads, ₹0 Vercel Hosting).
 
-## 1. GitHub Par Upload Kaise Karein (2 Minute)
-1. Is ZIP file ko apne laptop par **Extract / Unzip** karein.
-2. `vikas-sir-website` folder ke andar ki saari files aur folders (`app`, `content`, `package.json`, `next.config.mjs`, `.gitignore`, `README.md`) select karein.
-3. Apne GitHub repo (`vikas-sir-website`) mein **`uploading an existing file`** par click karke unhe drag-and-drop kar dein aur **Commit changes** dabayein.
+## Version 2.0 Mein Naya Kya Hai
+1. **Top Auto-Sliding Promo Banner** + **Clean Light Hero** (Bina Photo/Poster Ke, Board Exam 2027 Mission Card & Search Bar ke saath)
+2. **EduTips-Style Mobile Bottom Navigation Bar** (`Home | Study | PDF Store | Open App`)
+3. **PW-Style Soft Pastel Category Cards** + Clickable Subject Pills (`Class 10`, `12th Arts`, `12th Commerce`)
+4. **3D-Style Visual PDF Book Covers** (Pure CSS, Zero Broken Images)
+5. **Verified Author (`Vikas Sir ✓`), Quick Jump Table of Contents & WhatsApp/Telegram Share** har Chapter page par
+6. **Trust Stats Strip, Phone Frame App Showcase, YouTube Family, Student Reviews & Mega SEO Directory Footer**
 
-## 2. Vercel Par Live Kaise Karein (1 Minute)
-1. `vercel.com` par GitHub se login karein.
-2. **Add New → Project** → apni `vikas-sir-website` repo ke saamne **Import** aur phir **Deploy** dabayein.
-3. 30–60 second mein aapki website live ho jayegi!
+## Purani GitHub Repo Ko Version 2.0 Mein Update Kaise Karein (2 Minute)
+1. `vikas-sir-website-v2.zip` ko apne laptop par **Extract All** karein.
+2. Apne GitHub repo (`vikas-sir-website`) mein **`Add file → Upload files`** par click karein.
+3. Extracted folder ke andar ki saari files aur folders (`app`, `content`, `package.json`, `next.config.mjs`, `README.md`) ko ek saath drag-and-drop kar dein (purani files apne aap replace ho jayengi).
+4. Neeche **Commit changes** dabayein — **30–60 second mein Vercel apne aap Version 2.0 live kar dega!**
 
-## 3. Apna App Link, Domain Aur PDF Links Kaise Badlein
-- **App Link & Domain:** GitHub par `content/site-config.json` khol kar Edit (✏️) dabayein aur `appUrl`, `siteUrl`, `youtubeUrl`, `whatsappUrl` mein apne asli links daal kar Commit karein.
-- **PDF Buy Links:** `content/pdfs.json` khol kar har PDF ke `buyUrl` mein apna Cosmofeed / SuperProfile / Razorpay Payment Page link daal dein.
-
-## 4. Naya Chapter Kaise Jodein (2 Minute)
-1. `content/chapters/` folder mein koi bhi naya `.json` file (jaise `class-12-arts-history-ch2.json`) upload karke Commit kar dein.
-2. Vercel 30 second mein apne aap Home Page, Class Page, Search Bar aur `sitemap.xml` update kar dega!
+## Apne Asli Links & Stats Kaise Badlein
+- GitHub mein `content/site-config.json` khol kar Edit (✏️) dabayein aur `appUrl`, `siteUrl`, `youtubeUrl`, `whatsappUrl`, `trustStats` aur `youtubeChannels` update kar dein.
+- `content/pdfs.json` mein har PDF ka asli Cosmofeed / SuperProfile / Razorpay link daal dein.

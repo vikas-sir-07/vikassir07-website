@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getSiteConfig, getClassBySlug, getChaptersByClass, getAllPdfs } from '../../lib/content';
+import {
+  getSiteConfig,
+  getClassBySlug,
+  getChaptersByClass,
+  getAllPdfs,
+  slugifySubject,
+} from '../../lib/content';
+import PdfBookCard from '../../components/PdfBookCard';
 
 export function generateStaticParams() {
   const config = getSiteConfig();
@@ -35,24 +42,35 @@ export default function ClassPage({ params }) {
       <div className="breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
+        <Link href="/study">Study</Link>
+        <span>/</span>
         <span>{cls.name}</span>
       </div>
 
-      <div className="chapter-header">
-        <span className="pill" style={{ background: `${cls.color}18`, color: cls.color }}>
+      <div className="chapter-header" style={{ background: cls.softBg, borderColor: cls.borderColor }}>
+        <span className="pill" style={{ background: '#fff', color: cls.color }}>
           {cls.badge}
         </span>
         <h1>{cls.name} — चैप्टर-वाइज VVI MCQs, SAQs और नोट्स (2027)</h1>
         <p style={{ color: '#475569' }}>{cls.description}</p>
+        <div className="subject-pills">
+          {Object.keys(groupedBySubject).map((sub) => (
+            <a key={sub} href={`#subject-${slugifySubject(sub)}`} className="subject-pill">
+              📚 {sub} ({groupedBySubject[sub].length})
+            </a>
+          ))}
+        </div>
       </div>
 
       {Object.keys(groupedBySubject).length === 0 ? (
-        <div className="card">
-          इस कक्षा के चैप्टर जल्द ही जोड़े जा रहे हैं।
-        </div>
+        <div className="card">इस कक्षा के चैप्टर जल्द ही जोड़े जा रहे हैं।</div>
       ) : (
         Object.entries(groupedBySubject).map(([subject, list]) => (
-          <section key={subject} style={{ marginBottom: '28px' }}>
+          <section
+            key={subject}
+            id={`subject-${slugifySubject(subject)}`}
+            style={{ marginBottom: '30px', scrollMarginTop: '84px' }}
+          >
             <h2 className="section-title" style={{ marginBottom: '14px' }}>
               📚 {subject}
             </h2>
@@ -67,8 +85,8 @@ export default function ClassPage({ params }) {
                   <p style={{ fontSize: '0.88rem', color: '#475569', marginBottom: '12px' }}>
                     {ch.metaDescription}
                   </p>
-                  <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1d4ed8' }}>
-                    MCQs & उत्तर पढ़ें →
+                  <span style={{ fontWeight: 800, fontSize: '0.88rem', color: cls.color }}>
+                    MCQs &amp; उत्तर पढ़ें →
                   </span>
                 </Link>
               ))}
@@ -84,28 +102,7 @@ export default function ClassPage({ params }) {
           </h2>
           <div className="grid-2">
             {classPdfs.map((pdf) => (
-              <div key={pdf.id} className="pdf-card">
-                <div>
-                  <span className="pill pill-green" style={{ marginBottom: '8px' }}>
-                    {pdf.subject} • Instant Download
-                  </span>
-                  <h3 style={{ fontSize: '1.04rem', fontWeight: 800, marginBottom: '8px' }}>{pdf.title}</h3>
-                  <ul className="pdf-list">
-                    {pdf.highlights.map((h, i) => (
-                      <li key={i}>{h}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                  <div className="pdf-price-row">
-                    <span className="pdf-price">₹{pdf.price}</span>
-                    <span className="pdf-mrp">₹{pdf.originalPrice}</span>
-                  </div>
-                  <a href={pdf.buyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                    UPI से डाउनलोड करें
-                  </a>
-                </div>
-              </div>
+              <PdfBookCard key={pdf.id} pdf={pdf} />
             ))}
           </div>
         </section>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-export default function ExamCountdown({ title, targetDate, endDateLabel }) {
+export default function ExamCountdown({ targetDate }) {
   const [timeLeft, setTimeLeft] = useState(null);
 
   useEffect(() => {
@@ -21,28 +21,18 @@ export default function ExamCountdown({ title, targetDate, endDateLabel }) {
   }, [targetDate]);
 
   return (
-    <div className="countdown-bar">
-      <div>
-        <div style={{ fontWeight: 800, color: '#92400e', fontSize: '1rem' }}>
-          ⏳ {title}
-        </div>
-        <div style={{ fontSize: '0.86rem', color: '#78350f' }}>
-          रोज़ 1 चैप्टर का MCQ अभ्यास करें — अंतिम परीक्षा: <strong>{endDateLabel}</strong>
-        </div>
+    <div className="countdown-boxes">
+      <div className="cd-box">
+        <div className="cd-num">{timeLeft ? timeLeft.days : '--'}</div>
+        <div className="cd-label">दिन शेष</div>
       </div>
-      <div className="countdown-boxes">
-        <div className="cd-box">
-          <div className="cd-num">{timeLeft ? timeLeft.days : '--'}</div>
-          <div className="cd-label">दिन</div>
-        </div>
-        <div className="cd-box">
-          <div className="cd-num">{timeLeft ? timeLeft.hours : '--'}</div>
-          <div className="cd-label">घंटे</div>
-        </div>
-        <div className="cd-box">
-          <div className="cd-num">{timeLeft ? timeLeft.mins : '--'}</div>
-          <div className="cd-label">मिनट</div>
-        </div>
+      <div className="cd-box">
+        <div className="cd-num">{timeLeft ? timeLeft.hours : '--'}</div>
+        <div className="cd-label">घंटे</div>
+      </div>
+      <div className="cd-box">
+        <div className="cd-num">{timeLeft ? timeLeft.mins : '--'}</div>
+        <div className="cd-label">मिनट</div>
       </div>
     </div>
   );

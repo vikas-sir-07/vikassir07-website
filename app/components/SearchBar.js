@@ -19,14 +19,31 @@ export default function SearchBar({ chapters }) {
 
   return (
     <div className="search-wrap">
-      <input
-        type="text"
-        className="search-input"
-        placeholder="चैप्टर या विषय खोजें... (जैसे: शीत युद्ध, अंधा युग, Partnership, हड़प्पा)"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        aria-label="Search chapters and MCQs"
-      />
+      <div className="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          className="search-input"
+          placeholder="चैप्टर या विषय खोजें... (शीत युद्ध, अंधा युग, हड़प्पा, Partnership)"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label="Search chapters and MCQs"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', padding: '0 8px', fontSize: '1.1rem' }}
+            aria-label="Clear search"
+          >
+            ×
+          </button>
+        )}
+      </div>
+
       {query.trim().length > 0 && (
         <div className="search-dropdown">
           {results.length === 0 ? (

@@ -23,14 +23,20 @@ export default function McqQuiz({ mcqs, chapterTitle, appUrl }) {
     ([qIdx, optIdx]) => mcqs[Number(qIdx)].answerIndex === optIdx
   ).length;
   const wrongCount = answeredCount - correctCount;
+  const progressPct = mcqs.length > 0 ? Math.round((answeredCount / mcqs.length) * 100) : 0;
 
   return (
     <div>
       <div className="quiz-stats">
-        <div className="stat-chips">
-          <span>📝 कुल प्रश्न: {mcqs.length}</span>
-          <span style={{ color: '#6ee7b7' }}>✓ सही: {correctCount}</span>
-          <span style={{ color: '#fca5a5' }}>✗ गलत: {wrongCount}</span>
+        <div style={{ flex: '1 1 240px' }}>
+          <div className="stat-chips">
+            <span>📝 हल किए: {answeredCount}/{mcqs.length}</span>
+            <span style={{ color: '#6ee7b7' }}>✓ सही: {correctCount}</span>
+            <span style={{ color: '#fca5a5' }}>✗ गलत: {wrongCount}</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+          </div>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>
           <button
@@ -40,11 +46,7 @@ export default function McqQuiz({ mcqs, chapterTitle, appUrl }) {
           >
             {showAllAnswers ? 'उत्तर छुपाएँ' : 'सभी उत्तर देखें'}
           </button>
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={resetQuiz}
-          >
+          <button type="button" className="btn btn-outline btn-sm" onClick={resetQuiz}>
             Reset
           </button>
         </div>
@@ -95,19 +97,14 @@ export default function McqQuiz({ mcqs, chapterTitle, appUrl }) {
             {qIdx === 4 && mcqs.length > 5 && (
               <div className="mid-cta">
                 <div>
-                  <div style={{ fontWeight: 800, color: '#1e3a8a', fontSize: '0.98rem' }}>
-                    🎯 इस अध्याय की Free Video Class और Daily Honour Board Test चाहिए?
+                  <div style={{ fontWeight: 800, color: '#1e1b4b', fontSize: '0.98rem' }}>
+                    🎯 इस अध्याय की Free Video Class और Daily 9 PM Honour Board Test चाहिए?
                   </div>
                   <div style={{ fontSize: '0.86rem', color: '#334155' }}>
-                    Vikas Sir Ki Class App पर लाइव क्लास, क्विज़ रैंकिंग और पूरा कोर्स उपलब्ध है।
+                    Vikas Sir Ki Class App पर लाइव क्लास, क्विज़ रैंकिंग और पूरा कोर्स उपलब्ध है।
                   </div>
                 </div>
-                <a
-                  href={appUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-sm"
-                >
+                <a href={appUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
                   📱 App खोलें
                 </a>
               </div>
@@ -126,7 +123,7 @@ export default function McqQuiz({ mcqs, chapterTitle, appUrl }) {
             marginTop: '18px',
           }}
         >
-          <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#065f46' }}>
+          <div style={{ fontSize: '1.22rem', fontWeight: 800, color: '#065f46' }}>
             🎉 शाबाश! आपका स्कोर: {correctCount} / {mcqs.length}
           </div>
           <p style={{ fontSize: '0.92rem', color: '#047857', margin: '6px 0 14px' }}>

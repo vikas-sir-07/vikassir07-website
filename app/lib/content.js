@@ -51,3 +51,10 @@ export function getClassBySlug(classSlug) {
   const config = getSiteConfig();
   return config.classes.find((c) => c.slug === classSlug) || null;
 }
+
+export function slugifySubject(subject) {
+  return String(subject || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}

@@ -21,8 +21,8 @@ export default function PdfStorePage() {
       </div>
 
       <div className="chapter-header">
-        <span className="pill pill-green">⚡ Instant UPI Payment & Auto Download</span>
-        <h1>VVI Guess Paper & Notes PDF Store (Board Exam 2027)</h1>
+        <span className="pill pill-green">⚡ Instant UPI Payment &amp; Auto Download</span>
+        <h1>VVI Guess Paper &amp; Notes PDF Store (Board Exam 2027)</h1>
         <p style={{ color: '#475569' }}>
           बोर्ड परीक्षा के लिए सबसे चुनिंदा प्रश्नों के प्रिंट-रेडी PDFs। UPI से पेमेंट करते ही PDF अपने आप आपके फोन में डाउनलोड हो जाएगी।
         </p>

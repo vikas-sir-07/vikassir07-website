@@ -7,6 +7,7 @@ export default function sitemap() {
 
   const staticRoutes = [
     { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },
+    { url: `${baseUrl}/study`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.95 },
     { url: `${baseUrl}/pdf-store`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     ...config.classes.map((cls) => ({
       url: `${baseUrl}/class/${cls.slug}`,
